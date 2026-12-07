@@ -1,5 +1,65 @@
 # Changelog
 
+## 0.9.0 (2026-11)
+
+First release with the credibility fixes plus the detection-review features.
+(0.8.0 was never published: its changes are folded in here.)
+
+Reliability and correctness:
+
+- scanner: multi-document YAML support (Sigma collections: one rule per document)
+- scanner: unparsable, empty and non-mapping documents are reported instead of
+  crashing the whole run; each good rule in the same directory still counts
+- scanner: MITRE URL form `/techniques/T1059/001/` now yields `T1059.001`
+- gate: coverage denominator is the scoped technique set, not the whole map
+- gate: conventional ATT&CK rollup — a tagged sub-technique covers its parent;
+  rule paths, skipped and unmapped IDs are de-duplicated
+- cli: `--db` is validated and artifact write failures are clean errors (exit 2)
+- cli: `--version` reports the package version; pyproject bumped to 0.9.0
+- attck: map completed with T1047, T1105, T1070, T1070.006, T1564, T1564.001
+  (32 rules cover 45/60 techniques with zero unmapped IDs)
+- rules: four wrong-org references fixed; three duplicate-key rule bugs fixed —
+  `lynx-account-created`, `lynx-hidden-file-attribute` and
+  `lynx-timestamp-change` had a duplicated YAML key, so only the last value of
+  the condition was being kept
+
+Detection-review features:
+
+- `--check`: rule hygiene linter (required keys, UUID/date format, ATT&CK tags,
+  condition references, duplicate YAML keys); exit 1 on issues
+- `--validate DIR`: fixture-based rule validation with a deliberately small
+  matcher (equals, contains, contains|all, endswith, startswith, and/or/not);
+  17 fixtures shipped; exit 1 on mismatch
+- `--queries PATH`: starter SPL/KQL queries derived from the rule logic
+  (subset; not a Sigma converter)
+- `--backlog PATH`: prioritised gap backlog with deterministic Sigma rule stubs
+- `--baseline PATH` + `--max-drop`: coverage regression gate, bootstrapped on
+  the first run
+- JSON summary: `schema_version`, `per_tactic` and `gaps`
+- tests: 54 (89% line coverage); all sample artifacts regenerated from one run
+
+## 0.8.0 (2026-11)
+
+- scanner: multi-document YAML support (Sigma collections: one rule per document)
+- scanner: unparsable, empty and non-mapping documents are reported instead of
+  crashing the whole run; each good rule in the same directory still counts
+- scanner: MITRE URL form `/techniques/T1059/001/` now yields `T1059.001`
+  (previously only `T1059`)
+- gate: coverage denominator is the scoped technique set, not the whole map
+  (`--include execution --min-coverage 30` now measures the scoped set)
+- gate: conventional ATT&CK rollup — a tagged sub-technique covers its parent
+  technique; rule paths per technique are de-duplicated
+- gate: skipped and unmapped technique IDs are de-duplicated
+- cli: `--db` is validated (bad file/shape = clean error, exit 2) and artifact
+  write failures are clean errors instead of tracebacks
+- cli: `--version` reports the package version; pyproject bumped to 0.8.0
+- attck: curated map completed with T1047, T1105, T1070, T1070.006, T1564,
+  T1564.001 — 32 rules now cover 45/60 techniques with zero unmapped IDs
+- rules: four references pointed at the wrong GitHub org (fixed)
+- docs/artifacts: every file in `sample/` regenerated from one real run, the
+  fabricated CLI screenshot and stale captures removed, README numbers corrected
+- tests: 37 (was 24) — scanner contracts, scoped gate math, rollup, version
+
 ## 0.7.0 (2026-10)
 
 - ten new rules converted from the SOCAtelier Elastic detections:

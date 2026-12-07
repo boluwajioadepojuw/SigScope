@@ -1,0 +1,7 @@
+{
+  "rule": "lynx-ping-sweep.yml",
+  "should_match": true,
+  "event": {
+    "Image": "C:\\Windows\\System32\\PING.EXE"
+  }
+}

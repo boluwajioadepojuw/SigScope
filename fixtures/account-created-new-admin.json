@@ -1,0 +1,8 @@
+{
+  "rule": "lynx-account-created.yml",
+  "should_match": true,
+  "event": {
+    "Image": "C:\\Windows\\System32\\net.exe",
+    "CommandLine": "net user svc_backup2 P@ssw0rd123 /add"
+  }
+}

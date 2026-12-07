@@ -7,7 +7,7 @@ references:
     - https://attack.mitre.org/techniques/T1082/
     - https://attack.mitre.org/techniques/T1016/
     - https://attack.mitre.org/techniques/T1049/
-    - https://github.com/Adepoju/SOCAtelier
+    - https://github.com/boluwajioadepojuw/SOCAtelier
 author: Boluwaji Oluwaseyi Adepoju
 date: 2026-06-10
 tags:

@@ -15,7 +15,7 @@ table { border-collapse:collapse; font-size:12px; width:100%; }
 td,th { padding:4px 8px; border-bottom:1px solid #22303f; text-align:left; }
 </style></head><body>
 <h1>SigScope — report</h1>
-<div class="meta">39 of 54 techniques covered</div>
+<div class="meta">45 of 60 techniques covered</div>
 <table>
 <tr><th>Technique</th><th>Name</th><th>Tactic</th><th>Rules</th></tr>
 <tr><td>T1003</td><td>OS Credential Dumping</td><td>CREDENTIAL_ACCESS</td><td>lynx-lsass-credential-dump.yml, lynx-procdump-lsass.yml, lynx-tasklist-lsass-discovery.yml</td></tr>
@@ -29,6 +29,7 @@ td,th { padding:4px 8px; border-bottom:1px solid #22303f; text-align:left; }
 <tr><td>T1033</td><td>System Owner/User Discovery</td><td>DISCOVERY</td><td>lynx-discovery-scripted-parent.yml, lynx-ps1-discovery-persistence-chain.yml</td></tr>
 <tr><td>T1036</td><td>Masquerading</td><td>DEFENSE_EVASION</td><td>lynx-process-from-unusual-directory.yml</td></tr>
 <tr><td>T1046</td><td>Network Service Discovery</td><td>DISCOVERY</td><td>lynx-suricata-scan-alert.yml</td></tr>
+<tr><td>T1047</td><td>Windows Management Instrumentation</td><td>EXECUTION</td><td>lynx-wmic-process-enum.yml</td></tr>
 <tr><td>T1049</td><td>System Network Connections Discovery</td><td>DISCOVERY</td><td>lynx-discovery-scripted-parent.yml</td></tr>
 <tr><td>T1053</td><td>Scheduled Task/Job</td><td>PERSISTENCE</td><td>lynx-ps1-discovery-persistence-chain.yml, lynx-scheduled-task.yml, lynx-schtasks-persistence.yml</td></tr>
 <tr><td>T1053.005</td><td>Scheduled Task</td><td>PERSISTENCE</td><td>lynx-ps1-discovery-persistence-chain.yml, lynx-scheduled-task.yml, lynx-schtasks-persistence.yml</td></tr>
@@ -36,9 +37,12 @@ td,th { padding:4px 8px; border-bottom:1px solid #22303f; text-align:left; }
 <tr><td>T1057</td><td>Process Discovery</td><td>DISCOVERY</td><td>lynx-tasklist-lsass-discovery.yml, lynx-wmic-process-enum.yml</td></tr>
 <tr><td>T1059</td><td>Command and Scripting Interpreter</td><td>EXECUTION</td><td>lynx-art-execution.yml, lynx-encoded-powershell.yml, lynx-ps1-discovery-persistence-chain.yml, lynx-ps1-download-cradle.yml, lynx-ps1-execution-policy-bypass.yml</td></tr>
 <tr><td>T1059.001</td><td>PowerShell</td><td>EXECUTION</td><td>lynx-art-execution.yml, lynx-encoded-powershell.yml, lynx-ps1-discovery-persistence-chain.yml, lynx-ps1-download-cradle.yml, lynx-ps1-execution-policy-bypass.yml</td></tr>
+<tr><td>T1070</td><td>Indicator Removal</td><td>DEFENSE_EVASION</td><td>lynx-timestamp-change.yml</td></tr>
+<tr><td>T1070.006</td><td>Timestomp</td><td>DEFENSE_EVASION</td><td>lynx-timestamp-change.yml</td></tr>
 <tr><td>T1071</td><td>Application Layer Protocol</td><td>COMMAND_AND_CONTROL</td><td>lynx-net-powershell-connection.yml</td></tr>
 <tr><td>T1071.001</td><td>Web Protocols</td><td>COMMAND_AND_CONTROL</td><td>lynx-net-powershell-connection.yml</td></tr>
 <tr><td>T1082</td><td>System Information Discovery</td><td>DISCOVERY</td><td>lynx-discovery-scripted-parent.yml, lynx-ps1-discovery-persistence-chain.yml, lynx-regquery-disk-enum.yml</td></tr>
+<tr><td>T1105</td><td>Ingress Tool Transfer</td><td>COMMAND_AND_CONTROL</td><td>lynx-exe-dropped-temp.yml, lynx-net-powershell-connection.yml, lynx-ps1-download-cradle.yml</td></tr>
 <tr><td>T1112</td><td>Modify Registry</td><td>DEFENSE_EVASION</td><td>lynx-registry-modification.yml</td></tr>
 <tr><td>T1136</td><td>Create Account</td><td>PERSISTENCE</td><td>lynx-account-created.yml</td></tr>
 <tr><td>T1136.001</td><td>Local Account</td><td>PERSISTENCE</td><td>lynx-account-created.yml</td></tr>
@@ -55,6 +59,8 @@ td,th { padding:4px 8px; border-bottom:1px solid #22303f; text-align:left; }
 <tr><td>T1560.001</td><td>Archive via Utility</td><td>COLLECTION</td><td>lynx-archive-sensitive-files.yml</td></tr>
 <tr><td>T1562</td><td>Impair Defenses</td><td>DEFENSE_EVASION</td><td>lynx-defender-exclusion.yml</td></tr>
 <tr><td>T1562.001</td><td>Disable or Modify Tools</td><td>DEFENSE_EVASION</td><td>lynx-defender-exclusion.yml</td></tr>
+<tr><td>T1564</td><td>Hide Artifacts</td><td>DEFENSE_EVASION</td><td>lynx-hidden-file-attribute.yml</td></tr>
+<tr><td>T1564.001</td><td>Hidden Files and Directories</td><td>DEFENSE_EVASION</td><td>lynx-hidden-file-attribute.yml</td></tr>
 <tr><td>T1566</td><td>Phishing</td><td>INITIAL_ACCESS</td><td>lynx-office-spawning-script-host.yml</td></tr>
 <tr><td>T1566.001</td><td>Spearphishing Attachment</td><td>INITIAL_ACCESS</td><td>lynx-office-spawning-script-host.yml</td></tr>
 </table></body></html>

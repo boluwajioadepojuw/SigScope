@@ -15,8 +15,9 @@ logsource:
 detection:
     selection:
         Image|endswith: '\\powershell.exe'
-        CommandLine|contains: 'CreationTime'
-        CommandLine|contains: '.CopyTo'
+        CommandLine|contains|all:
+            - 'CreationTime'
+            - '.CopyTo'
     condition: selection
 falsepositives:
     - Rare legitimate copy-and-date workflows

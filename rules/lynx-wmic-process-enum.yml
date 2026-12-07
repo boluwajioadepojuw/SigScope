@@ -5,7 +5,7 @@ description: Detects cmd.exe executing wmic to enumerate running processes. Comm
 references:
     - https://attack.mitre.org/techniques/T1047/
     - https://attack.mitre.org/techniques/T1057/
-    - https://github.com/Adepoju/SOCAtelier
+    - https://github.com/boluwajioadepojuw/SOCAtelier
 author: Boluwaji Oluwaseyi Adepoju
 date: 2026-06-10
 tags:

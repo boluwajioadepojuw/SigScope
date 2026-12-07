@@ -15,8 +15,9 @@ logsource:
 detection:
     selection:
         Image|endswith: '\\attrib.exe'
-        CommandLine|contains: '+h'
-        CommandLine|contains: '\\Users\\'
+        CommandLine|contains|all:
+            - '+h'
+            - '\\Users\\'
     condition: selection
 falsepositives:
     - Legitimate file management scripts

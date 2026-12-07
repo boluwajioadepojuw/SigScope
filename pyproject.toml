@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "SigScope"
-version = "0.6.0"
+version = "0.9.0"
 description = "Map your Sigma detection rules onto the MITRE ATT&CK matrix and find coverage gaps."
 readme = "README.md"
 requires-python = ">=3.9"

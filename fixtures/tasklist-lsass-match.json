@@ -1,0 +1,8 @@
+{
+  "rule": "lynx-tasklist-lsass-discovery.yml",
+  "should_match": true,
+  "event": {
+    "Image": "C:\\Windows\\System32\\tasklist.exe",
+    "CommandLine": "tasklist /FI \"IMAGENAME eq lsass.exe\""
+  }
+}

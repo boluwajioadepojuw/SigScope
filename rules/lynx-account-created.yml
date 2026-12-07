@@ -15,8 +15,9 @@ logsource:
 detection:
     selection:
         Image|endswith: '\\net.exe'
-        CommandLine|contains: 'user'
-        CommandLine|contains: '/add'
+        CommandLine|contains|all:
+            - 'user'
+            - '/add'
     condition: selection
 falsepositives:
     - Account provisioning scripts in managed environments

@@ -19,7 +19,8 @@ def test_terminal_mentions_covered():
 def test_json_summary_shape():
     import json
     data = json.loads(json_summary(build_report()))
-    assert data["covered_count"] == 1
+    # T1059.001 plus its rolled-up parent T1059.
+    assert data["covered_count"] == 2
     assert "T1059.001" in data["covered_techniques"]
 
 

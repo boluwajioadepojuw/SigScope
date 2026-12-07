@@ -1,0 +1,7 @@
+{
+  "rule": "lynx-rdp-file-created.yml",
+  "should_match": true,
+  "event": {
+    "TargetFilename": "C:\\Users\\bob\\Desktop\\dc01.rdp"
+  }
+}

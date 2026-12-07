@@ -1,0 +1,8 @@
+{
+  "rule": "lynx-ps1-download-cradle.yml",
+  "should_match": false,
+  "event": {
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "CommandLine": "powershell.exe -NoP -Command Get-Process | Select-Object -First 5"
+  }
+}

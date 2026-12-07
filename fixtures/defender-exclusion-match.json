@@ -1,0 +1,8 @@
+{
+  "rule": "lynx-defender-exclusion.yml",
+  "should_match": true,
+  "event": {
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "CommandLine": "powershell -Command Add-MpPreference -ExclusionPath C:\\Temp"
+  }
+}

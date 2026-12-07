@@ -32,6 +32,7 @@ class GateReport:
     unlinked: list[str] = field(default_factory=list)
     gaps: list = field(default_factory=list)
     tactic_coverage: dict[str, int] = field(default_factory=dict)
+    scoped_ids: list[str] = field(default_factory=list)
 
     @property
     def covered_count(self) -> int:
@@ -39,7 +40,13 @@ class GateReport:
 
     @property
     def total_count(self) -> int:
+        """Size of the curated ATT&CK map."""
         return len(self.mapping.techniques)
+
+    @property
+    def scoped_total(self) -> int:
+        """Number of techniques in scope: the denominator coverage is measured against."""
+        return len(self.scoped_ids)
 
 
 def _expand_tokens(tokens: set[str] | None, mapping: AttackMap) -> set[str] | None:
@@ -71,6 +78,7 @@ def evaluate(rules: list[ScannedRule], mapping: AttackMap,
     include = _expand_tokens(include, mapping)
     ignore = _expand_tokens(ignore, mapping)
     rep = GateReport(mapping=mapping)
+    rep.scoped_ids = [tid for tid in mapping.techniques if _in_scope(tid, include, ignore)]
     for rule in rules:
         for tid in rule.techniques:
             if not _in_scope(tid, include, ignore):
@@ -80,15 +88,23 @@ def evaluate(rules: list[ScannedRule], mapping: AttackMap,
                 rep.unlinked.append(tid)
                 continue
             rep.covered.setdefault(tid, []).append(rule.path)
-    for tid in mapping.techniques:
-        if _in_scope(tid, include, ignore) and tid not in rep.covered:
+            # Conventional ATT&CK rollup: a rule tagged with a sub-technique
+            # also counts as coverage for its parent technique.
+            parent = tid.split(".")[0]
+            if parent != tid and mapping.lookup(parent) is not None \
+                    and _in_scope(parent, include, ignore):
+                rep.covered.setdefault(parent, []).append(rule.path)
+    # One entry per technique (and one path per rule), in first-seen order.
+    rep.skipped = list(dict.fromkeys(rep.skipped))
+    rep.unlinked = list(dict.fromkeys(rep.unlinked))
+    rep.covered = {tid: list(dict.fromkeys(paths)) for tid, paths in rep.covered.items()}
+    for tid in rep.scoped_ids:
+        if tid not in rep.covered:
             tech = mapping.lookup(tid)
             if tech is not None:
                 rep.gaps.append(tech)
     per_tactic: dict[str, list[str]] = {}
-    for tid in mapping.techniques:
-        if not _in_scope(tid, include, ignore):
-            continue
+    for tid in rep.scoped_ids:
         tech = mapping.lookup(tid)
         if tech is None:
             continue

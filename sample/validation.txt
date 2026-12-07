@@ -1,0 +1,1 @@
+Fixture validation: 17/17 fixtures passed (0 failed)

@@ -1,0 +1,8 @@
+{
+  "rule": "lynx-lsass-credential-dump.yml",
+  "should_match": false,
+  "event": {
+    "TargetImage": "C:\\Windows\\System32\\lsass.exe",
+    "SourceImage": "C:\\Windows\\System32\\svchost.exe"
+  }
+}

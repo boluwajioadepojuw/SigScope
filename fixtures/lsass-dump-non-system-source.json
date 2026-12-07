@@ -1,0 +1,8 @@
+{
+  "rule": "lynx-lsass-credential-dump.yml",
+  "should_match": true,
+  "event": {
+    "TargetImage": "C:\\Windows\\System32\\lsass.exe",
+    "SourceImage": "C:\\Users\\analyst\\Tools\\procdump64.exe"
+  }
+}

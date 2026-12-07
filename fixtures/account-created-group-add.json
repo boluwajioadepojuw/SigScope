@@ -1,0 +1,8 @@
+{
+  "rule": "lynx-account-created.yml",
+  "should_match": false,
+  "event": {
+    "Image": "C:\\Windows\\System32\\net.exe",
+    "CommandLine": "net group administrators /add"
+  }
+}

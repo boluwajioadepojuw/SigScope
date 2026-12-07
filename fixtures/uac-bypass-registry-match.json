@@ -1,0 +1,7 @@
+{
+  "rule": "lynx-uac-bypass-registry.yml",
+  "should_match": true,
+  "event": {
+    "TargetObject": "HKLM\\Software\\Classes\\ms-settings\\shell\\open\\command\\(Default)"
+  }
+}

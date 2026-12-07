@@ -1,0 +1,8 @@
+{
+  "rule": "lynx-procdump-lsass.yml",
+  "should_match": true,
+  "event": {
+    "Image": "C:\\Tools\\procdump.exe",
+    "CommandLine": "procdump.exe -ma lsass.exe C:\\temp\\lsass.dmp"
+  }
+}

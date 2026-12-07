@@ -25,12 +25,15 @@ jobs:
         run: ruff check .
       - name: Run test suite
         run: pytest -q --cov=coverage_gate --cov-report=term-missing
-      - name: Coverage gate
-        run: sig-scope rules --min-coverage 40 --strict --quiet
+      - name: Rule hygiene, fixture validation and coverage gate
+        run: |
+          sig-scope rules --check --quiet
+          sig-scope rules --validate fixtures --quiet
+          sig-scope rules --min-coverage 70 --strict --quiet
 
   sig-scope:
     # sig-scope gating its own detection repo: the job fails (exit != 0)
-    # if no Sigma rule maps to ATT&CK — the Detection-as-Code use case.
+    # if coverage drops vs the committed baseline or no rule maps to ATT&CK.
     name: ATT&CK coverage gate
     needs: test
     runs-on: ubuntu-latest
@@ -41,6 +44,11 @@ jobs:
           python-version: "3.13"
       - name: Install
         run: pip install -e .
+      - name: Coverage regression gate
+        # compares this run with the committed snapshot; fails on any drop
+        run: |
+          mkdir -p out
+          sig-scope rules --json out/current.json --baseline sample/baseline.json --max-drop 0
       - name: Map rules onto ATT&CK (gate + artifacts)
         run: |
           mkdir -p out
@@ -48,6 +56,8 @@ jobs:
             --html out/report.html --style report \
             --json out/summary.json \
             --badge out/badge.svg \
+            --backlog out/backlog.md \
+            --queries out/queries.md \
             --navigator out/layer.json
       - name: Upload coverage artifacts
         uses: actions/upload-artifact@v4
